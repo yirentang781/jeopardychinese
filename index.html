@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>高中生 Jeopardy 游戏</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Jeopardy：高中生课堂版</h1>
+      <p class="subtitle">适合在纽约就读、以中文为家庭语言的高中生</p>
+    </div>
+    <div class="scoreboard">
+      <div class="score-card">
+        <span>分数</span>
+        <strong id="score">0</strong>
+      </div>
+      <div class="score-card">
+        <span>已答题</span>
+        <strong id="answeredCount">0</strong>
+      </div>
+      <button id="resetBtn" class="secondary-btn">重新开始</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro card">
+      <h2>玩法说明</h2>
+      <p>
+        点击题格开始答题。先看题目，再点击“显示答案”。如果你答对了，点“答对了”加分；答错点“答错了”不会加分。
+        题目难度按分值递增，内容尽量兼顾美国高中课堂与中文背景学生的知识连接。
+      </p>
+    </section>
+
+    <section id="board" class="board" aria-label="Jeopardy 游戏板"></section>
+  </main>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="questionTitle">
+    <div class="modal-content card">
+      <button id="closeModalBtn" class="close-btn" aria-label="关闭">×</button>
+      <div class="pill" id="questionMeta"></div>
+      <h2 id="questionTitle">题目</h2>
+      <p id="questionText" class="question-text"></p>
+
+      <div id="answerBox" class="answer-box hidden">
+        <h3>参考答案</h3>
+        <p id="answerText"></p>
+        <p id="explanationText" class="explanation"></p>
+      </div>
+
+      <div class="modal-actions">
+        <button id="showAnswerBtn" class="primary-btn">显示答案</button>
+        <button id="correctBtn" class="success-btn hidden">答对了</button>
+        <button id="wrongBtn" class="danger-btn hidden">答错了</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>可直接投屏到教室，也适合小组竞赛或 ESL / ENL 课堂热身。</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
